@@ -138,3 +138,13 @@ npx caveman-code@latest init --append
 * **Desativar:** digite “modo normal” ou “para caveman”.
 
 > **Dica VEM:** durante a fase de **Build** ou demonstrações ao vivo, use o modo Caveman para respostas técnicas rápidas e diretas, focando na essência do código sem “enfeites” desnecessários.
+
+## 📚 Fundamentação Teórica e Metodológica
+
+* **Engenharia de Requisitos:** Guia completo de requisitos funcionais (RF) e não funcionais (RNF) com taxonomia (RU, RS) para eliminar ambiguidades.
+* **Spec‑Driven Development (SDD):** A especificação precede a implementação; a IA atua como “estagiário proativo” que precisa de contexto estruturado para evitar alucinações.
+* **MASP e PDCA:** Integração do ciclo PDCA e do Método de Análise e Solução de Problemas para melhoria contínua e foco na causa raiz.
+* **Arquitetura de Agentes (Padrão Ouro):** Separação clara entre agente (core), MCP (ferramentas), RAG (memória), e plugins, garantindo governança e modularidade.
+* **Governança (VCC & Prompts):** Vibe‑Coding Canvas (VCC) como contrato de sessão; prompts mestres para personas João (UI/UX), Ana (Backend) e Piloto (Deploy); “JSON is Law” via `SCHEMA.md`.
+* **Eficiência (Modo Caveman & Mudanças Cirúrgicas):** Redução de consumo de tokens em até 75 % e alteração apenas das linhas necessárias, evitando código “Frankenstein”.
+* **Estudo de Caso – Sistema de Registro de Presença:** Aplicação prática com QR Codes e persistência local, demonstrando todo o fluxo da metodologia VEM.
