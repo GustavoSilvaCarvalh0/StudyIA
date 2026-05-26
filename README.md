@@ -1,12 +1,20 @@
-# 🏁 [Nome do Projeto] — Vibe Engineering Method (VEM)
+# 🏁 Projeto VEM — Arquitetura Orientada a Agentes
 
 > **Filosofia:** Do problema real ao deploy em produção — unindo metodologias para formar engenheiros, não digitadores de código.
 
 Este projeto utiliza a metodologia **AI-First Engineering**, integrando **Engenharia de Requisitos**, **Spec-Driven Development (SDD)** e as diretrizes de simplicidade **Karpathy-style**. O objetivo é transformar problemas reais em MVPs resilientes através de uma linha de montagem estruturada entre humanos e agentes de IA.
 
-## 🗺️ Mapa da Memória Documental (RAG)
+## 🏗️ Arquitetura Padrão Ouro
 
-Para garantir a assertividade e reduzir alucinações, a IA deve consultar estes arquivos antes de qualquer implementação. Eles são a **"Única Fonte da Verdade"** do projeto:
+Este projeto separa a aplicação clássica dos componentes de inteligência:
+
+* **Agente (`/agente`):** Lógica proativa e plugins de ação [3].
+* **Memory (`/rag`):** Consulta a base de conhecimento (PDFs/MDs) para evitar alucinações [3].
+* **Tools (`mcp_server.py`):** Protocolo MCP para acesso seguro ao banco de dados SQLite local [1, 7].
+
+## 🗺️ Mapa da Memória (RAG)
+
+Os arquivos em `/rag/memoria/` e os `.md` da raiz são a Única Fonte da Verdade [6].
 
 1. **`00-README.md` (Ponto de Partida)**: Consolidação metodológica e governança do projeto (Vibe Engineering Method).
 2. **`01-NORTH_STAR.md` (Intenção e Limites)**: O arquivo que define o "Norte" do projeto, garantindo clareza total sobre o problema antes de qualquer linha de código. Serve para eliminar a ambiguidade e estabelecer os limites do MVP (Mínimo Produto Viável).

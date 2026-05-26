@@ -41,10 +41,15 @@ Para reduzir o consumo de tokens e focar na essência técnica, o agente pode op
 
 ---
 
-## 🛠️ 5. Memória e Ferramentas (RAG & MCP)
+## 🛠️ Ferramentas e Memória (RAG & MCP)
 
-* **RAG (Memória):** Antes de responder, consulte os arquivos da "Linha de Montagem" (`NORTH_STAR.md`, `DERS_MESTRE.md`, `SCHEMA.md`) para evitar alucinações.
-* **MCP (Conexão):** Use o protocolo para interagir com o SQLite local e ferramentas do sistema operacional de forma segura.
+* **MCP:** Use o `mcp_server.py` para ler/escrever no SQLite. Não alucine nomes de tabelas; consulte o `SCHEMA.md` [7].
+* **RAG:** Antes de propor novas arquiteturas, consulte `/rag/memoria/` para manter a consistência com as fases anteriores [8].
+* **Skills:** Consulte `.agent/skills/` para diretrizes de WCAG, LGPD e Padrão AAA [4].
+
+## 🛂 Protocolo de Agentes
+
+* **Implementadora:** Quando invocado via VCC, utilize os plugins em `/agente/plugins/` para realizar alterações cirúrgicas [3].
 
 ---
 
