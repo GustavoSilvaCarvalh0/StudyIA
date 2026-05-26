@@ -54,3 +54,16 @@ Para reduzir o consumo de tokens e focar na essência técnica, o agente pode op
 ---
 
 **💡 Instrução para a IA:** Sempre que houver um conflito entre o prompt do usuário e a documentação mestre (arquivos 00 a 06), dê prioridade à documentação e aplique o "Push Back" se necessário para manter a simplicidade do projeto.
+
+## 🗺️ Mapa de Navegação e Fluxo (VEM)
+
+* **Estrutura:** Frontend (`public/`), Lógica PHP (`src/`), Regras de IA (`.agent/skills/`), Memória de Sessões (`docs/vibes/`).
+* **Protocolo de Mudança:** Antes de cada tarefa, valide se existe um **VCC** preenchido para a sessão atual em `docs/vibes/`.
+* **JSON is Law:** Consulte sempre o `SCHEMA.md` antes de criar Models ou Migrations para garantir a integridade dos dados.
+
+## 🛠️ Execução de Novas Funcionalidades (Ex: Página de Contato)
+
+1. **Especificar:** Atualize o DERS (Requisitos) e defina o critério de aceite.
+2. **Planejar:** Crie `src/Controllers/ContactController.php` e `src/Views/contact.php`.
+3. **Testar:** Crie `tests/Unit/ContactControllerTest.php` seguindo o padrão **AAA (Arrange, Act, Assert)**.
+4. **Estilizar:** Adicione CSS modular em `public/assets/css/components/`.

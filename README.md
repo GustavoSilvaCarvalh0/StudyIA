@@ -96,3 +96,45 @@ Este projeto se baseia nas seguintes referências metodológicas e de engenharia
 
 * **Testar no futuro**
   * [anthropics/skills](https://github.com/anthropics/skills)
+
+## ⚙️ Instalação do modo Caveman
+
+A instalação do modo **Caveman** (uma ferramenta projetada para economizar ~75% dos tokens de saída) pode ser feita de duas formas principais, dependendo da sua preferência de uso.
+
+### 🛠️ Requisitos Iniciais
+
+* Certifique‑se de ter **Node.js ≥ 18** instalado na sua máquina.
+
+---
+
+### 🚀 Opções de Instalação
+
+**Opção A – Como Plugin do Claude Code (Recomendado)**  
+Instala as diretrizes como um plugin global, disponível em todos os projetos dentro do ambiente Claude Code.
+
+```bash
+# No terminal do Claude Code
+marketplace add juliusbrussee/caveman
+marketplace install juliusbrussee/caveman
+```
+
+**Opção B – Configuração por Projeto (via `CLAUDE.md`)**  
+Aplica as regras do Caveman apenas ao projeto atual.
+
+```bash
+# Projeto novo
+npx caveman-code@latest init
+
+# Projeto existente (anexar ao `CLAUDE.md`)
+npx caveman-code@latest init --append
+```
+
+---
+
+### 🎮 Como Ativar e Usar
+
+* **Ativar:** digite `/caveman` ou fale “talk like caveman”.
+* **Níveis de compressão:** ajuste a intensidade com `/caveman lite`, `full`, `ultra` ou `wenyan`.  
+* **Desativar:** digite “modo normal” ou “para caveman”.
+
+> **Dica VEM:** durante a fase de **Build** ou demonstrações ao vivo, use o modo Caveman para respostas técnicas rápidas e diretas, focando na essência do código sem “enfeites” desnecessários.
