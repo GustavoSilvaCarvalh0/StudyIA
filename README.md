@@ -85,3 +85,6 @@ Este projeto se baseia nas seguintes referências metodológicas e de engenharia
   * *Referência:* (Official Apple Human Interface Guidelines)
 * **WCAG (Web Content Accessibility Guidelines)**: Diretrizes para acessibilidade na web.
   * *Referência:* (W3C WCAG official website)
+
+* **Testar no futuro**
+  * [anthropics/skills](https://github.com/anthropics/skills)
