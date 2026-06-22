@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plataforma de estudo orientada por IA. Faça upload de seus materiais e gere resumos e questionários automaticamente." />
+  <title>StudyAI — Plataforma de Estudo Inteligente</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ────────────────────────────────────────────────────────── -->
+  <header class="header" role="banner">
+    <div class="header__inner">
+      <div class="header__brand">
+        <span class="header__icon" aria-hidden="true">🧠</span>
+        <span class="header__title">StudyAI</span>
+      </div>
+      <div class="header__actions">
+        <span class="header__badge">MVP v1.2</span>
+        <button
+          id="btn-abrir-ia-config"
+          class="btn-ia-config"
+          aria-label="Abrir configurações de IA"
+          aria-expanded="false"
+          aria-controls="painel-ia-config"
+        >
+          ⚙️ Configurar IA
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── PAINEL DE CONFIGURAÇÕES DE IA ──────────────────────────────────── -->
+  <div
+    id="painel-ia-config"
+    class="ia-config-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-label="Configurações do Motor de IA"
+    hidden
+  >
+    <div class="ia-config-panel__inner">
+      <div class="ia-config-panel__header">
+        <h2 class="ia-config-panel__title">⚙️ Configurações do Motor de IA</h2>
+        <button id="btn-fechar-ia-config" class="ia-config-panel__close" aria-label="Fechar painel">✕</button>
+      </div>
+
+      <!-- Seletor de Modo -->
+      <div class="ia-config-group">
+        <span class="ia-config-label">Modo de Operação</span>
+        <div class="ia-mode-toggle" role="radiogroup" aria-label="Selecione o modo de IA">
+          <input type="radio" name="ia-modo" id="modo-offline" value="local" checked />
+          <label for="modo-offline" class="ia-mode-option">
+            💻 Offline (Ollama)
+          </label>
+          <input type="radio" name="ia-modo" id="modo-online" value="online" />
+          <label for="modo-online" class="ia-mode-option">
+            ☁️ Online (Gemini/OpenAI)
+          </label>
+        </div>
+      </div>
+
+      <!-- Campo de API Key -->
+      <div class="ia-config-group" id="grupo-api-key" hidden>
+
+        <!-- Seletor de Provider -->
+        <span class="ia-config-label">Provedor Online</span>
+        <div class="ia-mode-toggle" role="radiogroup" aria-label="Selecione o provedor de IA online">
+          <input type="radio" name="ia-provider" id="provider-gemini" value="gemini" checked />
+          <label for="provider-gemini" class="ia-mode-option">
+            ✨ Google Gemini
+          </label>
+          <input type="radio" name="ia-provider" id="provider-openai" value="openai" />
+          <label for="provider-openai" class="ia-mode-option">
+            🤖 OpenAI (GPT)
+          </label>
+        </div>
+
+        <label for="input-api-key" class="ia-config-label" style="margin-top: 0.5rem;">Chave de API</label>
+        <input
+          type="password"
+          id="input-api-key"
+          class="ia-config-input"
+          placeholder="Cole sua chave aqui..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+
+        <!-- Tutorial Gemini -->
+        <details class="ia-tutorial" id="tutorial-gemini">
+          <summary class="ia-tutorial__toggle">💡 Como conseguir sua chave Gemini grátis?</summary>
+          <ol class="ia-tutorial__steps">
+            <li>Acesse o <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</li>
+            <li>Clique em <strong>"Create API Key"</strong>.</li>
+            <li>Copie e cole a chave acima.</li>
+          </ol>
+        </details>
+
+        <!-- Tutorial OpenAI -->
+        <details class="ia-tutorial" id="tutorial-openai" hidden>
+          <summary class="ia-tutorial__toggle">💡 Como conseguir sua chave OpenAI?</summary>
+          <ol class="ia-tutorial__steps">
+            <li>Acesse a <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI Platform</a>.</li>
+            <li>Clique em <strong>"+ Create new secret key"</strong>.</li>
+            <li>Copie e cole a chave acima. O modelo usado é o <strong>gpt-4o-mini</strong>.</li>
+          </ol>
+        </details>
+      </div>
+
+      <button id="btn-salvar-ia-config" class="btn-primary" style="margin-top: 0.5rem">
+        <span class="btn-primary__icon" aria-hidden="true">✅</span> Salvar Configurações
+      </button>
+    </div>
+  </div>
+
+  <!-- ── MAIN ──────────────────────────────────────────────────────────── -->
+  <main class="main" role="main">
+
+    <!-- ── CARD: Configuração da Matéria ─────────────────────────────── -->
+    <section class="glass-card" id="secao-config" aria-labelledby="titulo-config">
+      <h1 id="titulo-config" class="card__title">
+        <span aria-hidden="true">📚</span> Nova Sessão de Estudo
+      </h1>
+
+      <div class="form-group">
+        <label for="input-materia" class="form-label">Nome da Matéria / Tópico</label>
+        <input
+          type="text"
+          id="input-materia"
+          class="form-input"
+          placeholder="Ex: História do Brasil, Cálculo I..."
+          aria-required="true"
+          autocomplete="off"
+          maxlength="120"
+        />
+      </div>
+
+      <!-- ── DROPDOWNS de Configuração ──────────────────────────────────── -->
+      <div class="form-row form-row--trio">
+        <div class="form-group">
+          <label for="select-resumo" class="form-label">Nível do Resumo</label>
+          <select id="select-resumo" class="form-select" aria-label="Selecione o nível do resumo">
+            <option value="topicos">📋 Tópicos</option>
+            <option value="curto" selected>📝 Curto</option>
+            <option value="longo">📖 Completo</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="select-atividade" class="form-label">Estilo de Atividade</label>
+          <select id="select-atividade" class="form-select" aria-label="Selecione o estilo das atividades">
+            <option value="multipla_escolha" selected>🔘 Múltipla Escolha</option>
+            <option value="dissertativa">✍️ Dissertativas</option>
+            <option value="misto">🔀 Misto</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="input-qtd-questoes" class="form-label">Quantidade de Questões</label>
+          <input
+            type="number"
+            id="input-qtd-questoes"
+            class="form-input form-input--number"
+            value="5"
+            min="1"
+            max="20"
+            step="1"
+            aria-label="Quantidade de questões a gerar (mínimo 1, máximo 20)"
+          />
+        </div>
+      </div>
+
+      <!-- ── ZONA DE UPLOAD ─────────────────────────────────────────────── -->
+      <div class="form-group">
+        <label class="form-label">Arquivos de Estudo</label>
+        <div
+          class="drop-zone"
+          id="drop-zone"
+          role="region"
+          aria-label="Área de upload de arquivos. Arraste e solte ou clique para selecionar."
+          tabindex="0"
+          aria-describedby="drop-hint"
+        >
+          <input
+            type="file"
+            id="input-arquivos"
+            class="drop-zone__input"
+            multiple
+            accept=".pdf,.docx,.mp3,.m4a"
+            aria-label="Selecionar arquivos"
+          />
+          <div class="drop-zone__content" id="drop-content">
+            <span class="drop-zone__icon" aria-hidden="true">📂</span>
+            <p class="drop-zone__text">Arraste arquivos aqui ou <strong>clique para selecionar</strong></p>
+            <p class="drop-zone__hint" id="drop-hint">Formatos aceitos: PDF, DOCX, MP3, M4A (máx. 500 MB cada)</p>
+          </div>
+          <div class="drop-zone__preview" id="preview-lista" aria-live="polite" aria-label="Arquivos selecionados"></div>
+        </div>
+        <p class="file-counter" id="file-counter" aria-live="polite"></p>
+      </div>
+
+      <!-- ── LGPD ───────────────────────────────────────────────────────── -->
+      <div class="form-group form-group--inline">
+        <input type="checkbox" id="check-lgpd" class="form-checkbox" aria-required="true" />
+        <label for="check-lgpd" class="form-label form-label--inline">
+          Estou ciente que os arquivos são processados localmente e nenhum dado pessoal é coletado.
+        </label>
+      </div>
+
+      <!-- ── BOTÃO PRINCIPAL ────────────────────────────────────────────── -->
+      <button
+        id="btn-gerar"
+        class="btn-primary"
+        aria-label="Gerar material de estudo com IA"
+        disabled
+      >
+        <span class="btn-primary__icon" aria-hidden="true">⚡</span>
+        Gerar Material de Estudo
+      </button>
+
+      <!-- ── STATUS / ERRO ──────────────────────────────────────────────── -->
+      <div id="status-msg" class="status-msg" role="alert" aria-live="assertive"></div>
+    </section>
+
+    <!-- ── CARD: Área de Resultados (oculta até processamento) ─────────── -->
+    <section
+      class="glass-card resultado-area"
+      id="secao-resultado"
+      aria-labelledby="titulo-resultado"
+      hidden
+    >
+      <h2 id="titulo-resultado" class="card__title">
+        <span aria-hidden="true">✅</span> Material Gerado
+        <span class="resultado-badge" id="resultado-materia-nome"></span>
+      </h2>
+
+      <!-- ── ABAS ───────────────────────────────────────────────────────── -->
+      <div class="tabs" role="tablist" aria-label="Seções do material gerado">
+        <button
+          class="tab tab--active"
+          id="tab-resumo"
+          role="tab"
+          aria-selected="true"
+          aria-controls="painel-resumo"
+        >
+          📖 Resumo
+        </button>
+        <button
+          class="tab"
+          id="tab-simulado"
+          role="tab"
+          aria-selected="false"
+          aria-controls="painel-simulado"
+        >
+          ✍️ Simulado
+        </button>
+      </div>
+
+      <!-- ── PAINEL: Resumo ─────────────────────────────────────────────── -->
+      <div
+        class="tab-panel tab-panel--active"
+        id="painel-resumo"
+        role="tabpanel"
+        aria-labelledby="tab-resumo"
+      >
+        <div class="resumo-conteudo" id="resumo-texto" aria-label="Resumo gerado pela IA"></div>
+      </div>
+
+      <!-- ── PAINEL: Simulado ───────────────────────────────────────────── -->
+      <div
+        class="tab-panel"
+        id="painel-simulado"
+        role="tabpanel"
+        aria-labelledby="tab-simulado"
+        hidden
+      >
+        <div id="perguntas-lista" aria-label="Lista de perguntas do simulado"></div>
+        <button id="btn-corrigir" class="btn-secondary" aria-label="Corrigir todas as respostas">
+          🔍 Corrigir Simulado
+        </button>
+        <div id="placar" class="placar" aria-live="polite" role="status"></div>
+      </div>
+
+      <!-- ── EXPORTÁVEIS ──────────────────────────────────────── -->
+      <div class="export-section" aria-label="Opções de download do material">
+        <p class="export-section__titulo">💾 Downloads</p>
+        <div class="export-btns">
+          <button id="btn-baixar-resumo" class="btn-export" aria-label="Baixar resumo em formato Markdown">
+            📥 Resumo (.md)
+          </button>
+          <button id="btn-baixar-simulado" class="btn-export" aria-label="Baixar simulado apenas com as perguntas">
+            📥 Simulado (Perguntas)
+          </button>
+          <button id="btn-baixar-gabarito" class="btn-export" aria-label="Baixar gabarito completo com respostas comentadas">
+            📥 Gabarito Completo
+          </button>
+        </div>
+      </div>
+
+      <!-- ── NOVA SESSÃO ────────────────────────────────────────────────── -->
+      <button id="btn-nova-sessao" class="btn-ghost" aria-label="Iniciar nova sessão de estudo">
+        ↩ Nova Sessão
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ────────────────────────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <p>StudyAI · Offline-First · 100% Local · <span aria-label="Privacidade garantida">🔒</span> Sem coleta de dados pessoais</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

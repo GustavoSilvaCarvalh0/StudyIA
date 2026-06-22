@@ -1,0 +1,17 @@
+# requirements.txt — StudyAI: Programa de Estudo Orientado por IA
+# Versão: 1.2 | VEM Karpathy-style: apenas o estritamente necessário.
+# Regra: Sem ORMs, sem frameworks pesados. SQLite é nativo do Python.
+
+# ── Servidor Web Local ────────────────────────────────────────────────────────
+Flask>=3.0.0
+
+# ── Motor de IA Offline (Ollama) ──────────────────────────────────────────────
+ollama>=0.2.0
+
+# ── Motor de IA Online (Gemini + OpenAI) ─────────────────────────────────────
+google-generativeai>=0.7.0
+openai>=1.0.0
+
+# ── Extração de Texto de Arquivos ─────────────────────────────────────────────
+pypdf>=4.0.0
+python-docx>=1.1.0
