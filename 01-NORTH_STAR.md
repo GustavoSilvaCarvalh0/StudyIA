@@ -4,25 +4,27 @@
 
 Uma única frase que define o sucesso absoluto do projeto.
 
-R:Coleta autônoma e em tempo real dos dados dos alunos para garantia de presença e emissão imediata de certificados.
+R:Programa de estudo orientado por IA. Associar diversos tipos de arquivos para transformar em um resumo e apresentar com atividades para estudo.
 
 ## 😫 2. O Problema Real (A Dor)
 
 Qual é a dor do mundo real que estamos resolvendo?
-R:Em eventos e palestras lotadas, a lista de presença física (papel) gera filas, possui caligrafia ilegível e muitas vezes não circula por toda a sala. Como resultado, o palestrante perde o contato com a plateia e os alunos ficam sem seus certificados de horas complementares.
+R:Reunir informações para focar no que é importante para o estudo.
 
 ## 👥 3. Público-Alvo (As Personas)
 
-O sistema é desenhado para atender às necessidades específicas destes dois perfis:
-João (O Aluno): Quer registrar sua presença de forma ultra-rápida (em menos de 15 segundos) usando seu próprio celular, sem precisar sair de sua cadeira.
-Ana (A Gestora/Organizadora): Quer acessar o sistema após o evento e exportar uma lista limpa em CSV com todos os dados validados para processar os certificados.
+O sistema é desenhado para atender às necessidades do público geral:
+
+R:Deve ser simples e intuitivo sem a necessidade de configurar, já vai vir um uma configuração otimizada, mas com a opção de alternar caso o usuario queira.
+
+
 
 ## 🔍 4. Checklist de Descoberta (5 Questões)
 
 Critérios fundamentais que a IA deve respeitar ao propor soluções:
-Fonte do Dado: O próprio celular do aluno via navegador (web).
+Fonte do Dado: O próprio celular ou computador do usuario via navegador (web).
 Entrega: Persistência imediata em banco de dados local e visibilidade para o gestor.
-Regra de Ouro: O sistema não deve depender de um humano passando papel na sala.
+Regra de Ouro: O sistema não deve depender de um humano dizendo o que ele fazer.
 Resiliência: Deve funcionar 100% offline se o roteador local perder acesso à internet.
 Interface: Design Glassmorphism, premium e focado em dispositivos móveis.
 
@@ -37,7 +39,7 @@ NÃO utilizaremos frameworks pesados (React/Vue) se o HTML Vanilla resolver.
 ## ⚖️ 6. Mindset de Simplicidade (Karpathy Style)
 
 Este projeto segue a Regra 80/20: 80% do valor operacional será entregue com 20% do código.
-Foco: Um formulário web simples com apenas 3 campos (Nome, Email, Matrícula) e um checkbox de LGPD entrega todo o valor necessário para o MVP.
+Foco: Um formulário web simples (Arquivos para indexar, Opções de output para o resumo e pergutas em pdf,docx) e um checkbox de LGPD entrega todo o valor necessário para o MVP.
 
 ### 🛂 Instrução para a IA
 

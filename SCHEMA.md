@@ -2,7 +2,7 @@
 
 ## 📑 1. Identificação do Modelo
 
-**Projeto:** Sistema de Registro de Presença Offline-First  
+**Projeto:** Plataforma de Estudo Orientada por IA
 **Arquiteta de Dados:** Ana (Backend)  
 **Revisora:** Maria (Conformidade/LGPD)  
 **Versão:** 1.0  
@@ -13,17 +13,29 @@
 
 *Esta tabela define os campos que serão persistidos no banco de dados SQLite local. Nenhuma implementação pode adicionar campos "enfeite" fora desta lista.*
 
-### 👤 Tabela: `presencas`
-
+### 📚 Tabela: `materias`
 | Campo | Tipo | Restrição | Descrição |
 | :--- | :--- | :--- | :--- |
-| `id` | Integer | Primary Key | Identificador único autoincremento. |
-| `evento_id` | String | Not Null | Identificador da palestra ou aula vinculada. |
-| `aluno_nome` | String | Not Null | Nome completo preenchido pelo João. |
-| `aluno_email` | String | Not Null | E-mail acadêmico validado. |
-| `aluno_matricula` | String | Not Null | Número de matrícula (apenas dígitos). |
-| `status` | String | Default: 'PRESENTE' | Estado do registro para controle da Ana. |
-| `timestamp` | DateTime | Default: NOW | Data e hora automática do registro. |
+| `id` | Integer | Primary Key | Identificador único da matéria/tópico. |
+| `nome_materia` | String | Not Null | Nome do tópico de estudo (ex: "História do Brasil"). |
+| `timestamp` | DateTime | Default: NOW | Data de criação do bloco de estudos. |
+
+### 📄 Tabela: `arquivos_indexados`
+| Campo | Tipo | Restrição | Descrição |
+| :--- | :--- | :--- | :--- |
+| `id` | Integer | Primary Key | Identificador do arquivo. |
+| `materia_id` | Integer | Foreign Key | Vinculado à tabela `materias`. |
+| `nome_arquivo` | String | Not Null | Nome original do arquivo (ex: "aula_01.pdf"). |
+| `tipo_arquivo` | String | Not Null | Extensão do arquivo (PDF, DOCX, MP3). |
+| `caminho_local` | String | Not Null | Caminho absoluto onde o arquivo foi temporariamente armazenado. |
+
+### 🧠 Tabela: `resultados_estudo`
+| Campo | Tipo | Restrição | Descrição |
+| :--- | :--- | :--- | :--- |
+| `id` | Integer | Primary Key | Identificador do resultado. |
+| `materia_id` | Integer | Foreign Key | Vinculado à tabela `materias`. |
+| `resumo_conteudo` | Text | Not Null | O texto estruturado do resumo gerado pela IA. |
+| `perguntas_json` | Text (JSON) | Not Null | Array contendo as perguntas e chaves de resposta geradas. |
 
 ---
 
@@ -35,24 +47,30 @@
 
 ```json
 {
-  "evento_id": "string",
-  "aluno_nome": "string",
-  "aluno_email": "string",
-  "aluno_matricula": "string"
+  "nome_materia": "Arquitetura de Computadores",
+  "configuracao": {
+    "tamanho_resumo": "longo",
+    "tipo_perguntas": "multipla_escolha"
+  }
 }
 ```
 
 ### 📤 Saída (GET /api/presencas)
 
 ```json
-[
-  {
-    "id": 1,
-    "aluno_nome": "João Silva",
-    "status": "PRESENTE",
-    "timestamp": "2026-05-25T19:54:00Z"
-  }
-]
+{
+  "id": 1,
+  "nome_materia": "Arquitetura de Computadores",
+  "resumo": "Conteúdo resumido aqui...",
+  "perguntas": [
+    {
+      "id": 1,
+      "enunciado": "O que é a memória Cache?",
+      "opcoes": ["A", "B", "C", "D"],
+      "resposta_correta": "A"
+    }
+  ]
+}
 ```
 
 ---

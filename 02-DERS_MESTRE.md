@@ -11,8 +11,8 @@
 
 ## 🎯 2. Visão Geral e Escopo
 
-- **Objetivo Central:** Garantir a coleta autônoma de dados de presença em tempo real para emissão de certificados.
-- **Público-Alvo:** **João** (Aluno que precisa de rapidez) e **Ana** (Gestora que precisa de dados consolidados).
+- **Objetivo Central:** Programa de estudo orientado por IA para otimizar o estudo.
+- **Público-Alvo:** Publico geral em busca de acelerar o aprendizado.
 - **Fora de Escopo:** Aplicativos nativos, login social e biometria (Princípio Karpathy contra o *bloat*).
 
 ---
@@ -21,17 +21,16 @@
 
 *Descrições abstratas das necessidades, escritas em linguagem natural para stakeholders.*
 
-- **RU01:** O aluno deseja registrar sua presença usando o próprio celular sem enfrentar filas.
-- **RU02:** A gestora deseja exportar a lista de presentes em um formato compatível com planilhas.
-
+- **RU01:** O usuario deseja apenas fazer um resumo de uma materia e gerar perguntas
+- **RU02:** o usarios deseja fazer um resumo de uma materia e gerar perguntas com base em diversas fontas locais e online, arquivos docx,pdf,audios das aulas, informações da web de uma materia em especifico.
 ---
 
 ## ⚙️ 4. Requisitos de Sistema (RS)
 
 *Detalhamento técnico das funções para orientar a implementação pela IA.*
 
-- **RS01:** O sistema deve validar se o e-mail inserido segue o padrão acadêmico.
-- **RS02:** O motor de persistência deve utilizar **SQLite** local para garantir operação sem internet.
+- **RS01:** O sistema deve validar se or arquivos indexados pelo usuario são compativeis
+- **RS02:** O motor de persistência deve uma IA local leve para realizar todo o processo.
 
 ---
 
@@ -41,9 +40,9 @@
 
 | ID | Descrição do Requisito | Tipo | Prioridade | Critério de Aceite (Sucesso) |
 | :--- | :--- | :--- | :--- | :--- |
-| **RF01** | Capturar dados via formulário web simples. | RS | **Essencial** | João preenche em < 15s e salva no banco. |
-| **RF02** | Exportar lista de presença em CSV com BOM. | RS | **Importante** | Arquivo gerado com cabeçalhos `nome, email, matricula`. |
-| **RF03** | Painel administrativo com login seguro. | RS | **Essencial** | Senha via Header `X-Admin-Token` (nunca na URL). |
+| **RF01** | Capturar dados via web simples. | RS | **Essencial** | Usuario preenche em < 15s e salva. |
+| **RF02** | IA Gera resumo e perguntas sobre o assunto. | RS | **Essencial** | Arquivo gerado com cabeçalhos `resumo, perguntas, respostas`. |
+| **RF03** | Escolha de outras IA possivelmente online para acelerar o processo em hardware lento  | RS | **Desejável** |
 
 > **Legenda de Prioridade:**
 >
@@ -59,8 +58,8 @@
 
 | ID | Descrição da Regra | Requisito Relacionado |
 | :--- | :--- | :--- |
-| **RN01** | Um aluno não pode registrar presença duas vezes no mesmo `evento_id`. | RF01 |
-| **RN02** | O campo `matricula` deve aceitar apenas dígitos numéricos. | RS01 |
+| **RN01** | Não pode forncer o mesmo arquivo mais de uma vez. |
+| **RN02** | O campo de arquivos fornecidos pelo usuario dever ter pelo menos um arquivo suportado para o programa seguir.  | RS01 |
 
 ---
 
@@ -80,9 +79,9 @@
 
 *Instruções comportamentais inegociáveis para a IA José e Ana.*
 
-1. **Pense antes de codar:** Explicite suposições no `FINDINGS.md` se o RF for ambíguo.
-2. **Simplicidade Radical:** Implementar o código mínimo (HTML/JS Vanilla) para satisfazer o contrato.
-3. **Mudanças Cirúrgicas:** Ao corrigir erros de validação, altere apenas as linhas afetadas no `app.py`.
+1. **Pense antes de codar:** Defina as dependências de parsing (ex: `pypdf`, `python-docx`) de forma limpa no backend.
+2. **Simplicidade Radical:** Use JavaScript Vanilla para o upload assíncrono e atualização da interface de leitura de resumos.
+3. **Mudanças Cirúrgicas:** Não altere a lógica de persistência local ao adicionar suporte a novos formatos de arquivo.
 
 ---
 
